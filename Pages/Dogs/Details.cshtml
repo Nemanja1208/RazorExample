@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model RazorExample.Pages.Dogs.DetailsModel
+@{
+    ViewData["Title"] = "Dog Details";
+}
+
+<h1>Dog Details</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Dog.Name</dd>
+        <dt class="col-sm-2">Breed</dt>
+        <dd class="col-sm-10">@Model.Dog.Breed</dd>
+        <dt class="col-sm-2">Age</dt>
+        <dd class="col-sm-10">@Model.Dog.Age</dd>
+        <dt class="col-sm-2">Notes</dt>
+        <dd class="col-sm-10">@Model.Dog.Notes</dd>
+    </dl>
+</div>
+
+<a asp-page="./Edit" asp-route-id="@Model.Dog.Id" class="btn btn-warning">Edit</a>
+<a asp-page="Index" class="btn btn-secondary">Back to List</a>

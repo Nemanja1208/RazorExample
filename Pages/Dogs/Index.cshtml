@@ -1,0 +1,39 @@
+@page
+@model RazorExample.Pages.Dogs.IndexModel
+@{
+    ViewData["Title"] = "Dogs";
+}
+
+<h1>Dogs</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Dog</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Breed</th>
+            <th>Age</th>
+            <th>Notes</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dog in Model.Dogs)
+        {
+            <tr>
+                <td>@dog.Name</td>
+                <td>@dog.Breed</td>
+                <td>@dog.Age</td>
+                <td>@dog.Notes</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@dog.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-page="./Details" asp-route-id="@dog.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-page="./Delete" asp-route-id="@dog.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

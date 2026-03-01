@@ -1,0 +1,41 @@
+@page
+@model RazorExample.Pages.Dogs.CreateModel
+@{
+    ViewData["Title"] = "Add Dog";
+}
+
+<h1>Add Dog</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Dog.Name" class="form-label"></label>
+                <input asp-for="Dog.Name" class="form-control" />
+                <span asp-validation-for="Dog.Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Dog.Breed" class="form-label"></label>
+                <input asp-for="Dog.Breed" class="form-control" />
+                <span asp-validation-for="Dog.Breed" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Dog.Age" class="form-label"></label>
+                <input asp-for="Dog.Age" class="form-control" />
+                <span asp-validation-for="Dog.Age" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Dog.Notes" class="form-label"></label>
+                <textarea asp-for="Dog.Notes" class="form-control"></textarea>
+                <span asp-validation-for="Dog.Notes" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
